@@ -255,9 +255,45 @@
     .artist-desc {
       color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 0.9rem;
       flex: 1;
     }
+    .latest-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fda4af;
+      background: var(--accent-soft);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Updates Timeline */
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .update-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .update-date {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .update-card h3 { font-size: 1.05rem; color: #fff; }
+    .update-card p { font-size: 0.86rem; color: var(--muted); }
     .artist-links {
       display: flex;
       align-items: center;
@@ -387,6 +423,7 @@
       </a>
       <nav class="nav-links">
         <a href="#artists">ศิลปิน (5 วง)</a>
+        <a href="#updates" class="hide-sm">อัปเดตล่าสุด</a>
         <a href="about/" class="hide-sm">เกี่ยวกับค่าย</a>
         <a href="#contact" class="nav-cta">ติดต่องานแสดง</a>
       </nav>
@@ -424,7 +461,8 @@
             </div>
             <div class="artist-body">
               <h3 class="artist-name">KLUAYTHAI (กล้วยไทย)</h3>
-              <p class="artist-desc">วง Rock / Nu Metal ระดับตำนานของไทย โดดเด่นด้วย Concept Album ที่สะท้อนสังคมอย่างเฉียบคม เจ้าของรางวัลสีสันอะวอร์ดส์ และอัลบั้มดังอย่าง เพลงรักระดับโลก, สิบสองสัตว์ และ หนึ่ง</p>
+              <p class="artist-desc">วง Rock / Nu Metal ระดับตำนานของไทย เจ้าของรางวัลสีสันอะวอร์ดส์ เดินสายเทศกาลดนตรีร็อก-เมทัลอย่างต่อเนื่อง (เช่น Rock Alarm Music Festival) พร้อมซิงเกิลใหม่สุดจัดจ้าน</p>
+              <div class="latest-tag">ล่าสุด: “เลือกพี่ได้ไหม” (2026) · “มึงเจอกูแน่”</div>
               <div class="artist-links">
                 <a class="more" href="artist/kluaythai/">ดูโปรไฟล์วง &rarr;</a>
                 <a class="ext" href="https://www.facebook.com/kluaythai/" target="_blank" rel="noopener">Facebook</a>
@@ -439,10 +477,11 @@
             </div>
             <div class="artist-body">
               <h3 class="artist-name">DEADKAT</h3>
-              <p class="artist-desc">วง BANDOL (Idol + Band) วงแรกของประเทศไทย ผสานความสดใสของไอดอลเข้ากับซาวด์ Metalcore และกลิ่นอายไทย โปรดิวซ์โดย เอส กล้วยไทย เจ้าของเพลง Cat Worship, โพลารอยด์ใบเก่า และ VIOLENCE</p>
+              <p class="artist-desc">วง BANDOL (Idol + Band) วงแรกของไทย ผสานความสดใสของไอดอลเข้ากับซาวด์ Metalcore และกลิ่นอายดนตรีพื้นบ้านไทย โปรดิวซ์โดย เอส กล้วยไทย</p>
+              <div class="latest-tag">ล่าสุด: “NOSTALGIA” (ส.ค. 2026) · “ให้มันเป็นตัวฉัน” (2025)</div>
               <div class="artist-links">
                 <a class="more" href="artist/deadkat/">ดูโปรไฟล์วง &rarr;</a>
-                <a class="ext" href="https://bfan.link/cat-worship" target="_blank" rel="noopener">Streaming</a>
+                <a class="ext" href="https://www.facebook.com/DeadkatOfficial" target="_blank" rel="noopener">Facebook</a>
               </div>
             </div>
           </article>
@@ -454,10 +493,11 @@
             </div>
             <div class="artist-body">
               <h3 class="artist-name">PETTYROCK</h3>
-              <p class="artist-desc">มือกีตาร์และนักร้องเยาวชนระดับสากล ศิลปินไทยคนแรกภายใต้ Riverman Management (UK) เปิดเวทีให้ Placebo ที่ลอนดอน และคว้ารางวัล Best New Artist จาก MiCannes 2024</p>
+              <p class="artist-desc">มือกีตาร์และนักร้องเยาวชนระดับสากล ศิลปินไทยคนแรกภายใต้ Riverman Management (UK) ร่วมงานกับ Fierce Panda Records &amp; Blackat Records คว้ารางวัล Best New Artist จาก MiCannes 2024</p>
+              <div class="latest-tag">ล่าสุด: “Black Neon” (2025) · “Hatemail” · “9 Volter” · “ALRIGHT”</div>
               <div class="artist-links">
                 <a class="more" href="artist/pettyrock/">ดูโปรไฟล์วง &rarr;</a>
-                <a class="ext" href="https://www.youtube.com/channel/UCNhzCQksF10MyGaX_oyPiZQ" target="_blank" rel="noopener">YouTube</a>
+                <a class="ext" href="https://www.youtube.com/@BLACKATRECORDS" target="_blank" rel="noopener">YouTube</a>
               </div>
             </div>
           </article>
@@ -468,8 +508,9 @@
               <span class="artist-genre">Modern Metalcore</span>
             </div>
             <div class="artist-body">
-              <h3 class="artist-name">UNAROGUE</h3>
-              <p class="artist-desc">วง Modern Metalcore รุ่นใหม่ที่ผสมผสานท่อนเบรคดาวน์หนักหน่วงเข้ากับซาวด์ซินธิไซเซอร์และบรรยากาศเข้มข้น ถ่ายทอดอารมณ์ดุดันอย่างมีเอกลักษณ์</p>
+              <h3 class="artist-name">UNAROGUE (อันนาโล้ค)</h3>
+              <p class="artist-desc">วง Modern Metalcore 6 ชิ้น (มิวสิค, ฮาร์ท, เก้, เป้, ฟิว, ดรีม) ผสานท่อนเบรคดาวน์หนักหน่วงเข้ากับเมโลดี้และซาวด์ซินธิไซเซอร์ที่เข้มข้น</p>
+              <div class="latest-tag">ล่าสุด: “Indifferent” (ซิงเกิลเปิดตัว · ก.ย. 2024)</div>
               <div class="artist-links">
                 <a class="more" href="artist/unarogue/">ดูโปรไฟล์วง &rarr;</a>
                 <a class="ext" href="https://www.facebook.com/UNAROGUEBAND" target="_blank" rel="noopener">Facebook</a>
@@ -480,17 +521,52 @@
           <article class="artist-card">
             <div class="artist-media">
               <img src="wp-content/uploads/2022/05/MEE_2330-750x500.jpg" alt="Fear White" loading="lazy" />
-              <span class="artist-genre">Heavy / Metal</span>
+              <span class="artist-genre">Modern / Heavy Metal</span>
             </div>
             <div class="artist-body">
-              <h3 class="artist-name">FEAR WHITE</h3>
-              <p class="artist-desc">ศิลปินสายหนักจากค่ายแมวดำ เจ้าของซิงเกิล The Everlasting และ The Vengeance ที่อัดแน่นด้วยพลังริฟฟ์กีตาร์และจังหวะดุดัน</p>
+              <h3 class="artist-name">FEAR WHITE (FearWhite)</h3>
+              <p class="artist-desc">วง Modern / Heavy Metal 4 ชิ้น (อภิรักษ์, สุริยา, ปณิต, นวพัฒน์) ผู้เข้ารอบชิง Metal War: The First War อัดแน่นด้วยริฟฟ์กีตาร์และจังหวะดุดัน</p>
+              <div class="latest-tag">ล่าสุด: “The Vengeance” (MV 2024) · “The Everlasting” · “It’s just me”</div>
               <div class="artist-links">
                 <a class="more" href="artist/fearwhite/">ดูโปรไฟล์วง &rarr;</a>
                 <a class="ext" href="https://www.facebook.com/FearWhiteBand" target="_blank" rel="noopener">Facebook</a>
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">LATEST RELEASES &amp; NEWS</div>
+            <h2 class="section-title">ความเคลื่อนไหวล่าสุดของค่าย</h2>
+          </div>
+          <p class="section-sub">อัปเดตซิงเกิลใหม่ มิวสิกวิดีโอ และก้าวสำคัญของศิลปินทั้ง 5 วงในสังกัด Blackat Records</p>
+        </div>
+        <div class="updates-grid">
+          <div class="update-card">
+            <div class="update-date">AUG 2026 · DEADKAT</div>
+            <h3>ปล่อย MV “NOSTALGIA”</h3>
+            <p>ซิงเกิลใหม่ล่าสุดของวง BANDOL แนว Metalcore ถ่ายทอดอารมณ์เข้มข้น ต่อยอดจาก “ให้มันเป็นตัวฉัน (Bear The Burden)”</p>
+          </div>
+          <div class="update-card">
+            <div class="update-date">EARLY 2026 · KLUAYTHAI</div>
+            <h3>ปล่อย MV “เลือกพี่ได้ไหม”</h3>
+            <p>กล้วยไทยกลับมาพร้อมซิงเกิลใหม่สุดจัดจ้าน และเดินสายระเบิดความมันส์ในเทศกาลดนตรีร็อก-เมทัลทั่วไทย</p>
+          </div>
+          <div class="update-card">
+            <div class="update-date">2025 · PETTYROCK</div>
+            <h3>ซิงเกิลสากล “Black Neon”</h3>
+            <p>ต่อยอดกระแสอินเตอร์หลังคว้ารางวัล Best New Artist ที่ MiCannes 2024 และเปิดเวทีให้ Placebo ที่ลอนดอน</p>
+          </div>
+          <div class="update-card">
+            <div class="update-date">2024 · UNAROGUE &amp; FEAR WHITE</div>
+            <h3>“Indifferent” &amp; “The Vengeance”</h3>
+            <p>Unarogue เปิดตัวซิงเกิล Modern Metalcore “Indifferent” และ FearWhite ส่ง MV “The Vengeance” ตอกย้ำสายหนักของค่าย</p>
+          </div>
         </div>
       </div>
     </section>
