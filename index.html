@@ -1,177 +1,577 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BLACKAT RECORDS - Thai heavy music label for metal, bandol, rock and export-ready artists.">
-  <title>BLACKAT RECORDS - Thai Heavy Music Label</title>
-  <link rel="icon" href="wp-content/uploads/2022/01/cropped-5-member-face-32x32.jpg" sizes="32x32">
-  <link rel="apple-touch-icon" href="wp-content/uploads/2022/01/cropped-5-member-face-180x180.jpg">
-  <link rel="stylesheet" href="home-modern.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLACKAT RECORDS — ค่ายแมวดำ ทำเพลงเมทัล</title>
+  <meta name="description" content="Blackat Records ค่ายเพลงร็อก เมทัล และ Bandol อิสระของไทย ภายใต้บริษัท บานาน่าแม็กซ์ จำกัด — กล้วยไทย, Deadkat, PettyRock, Unarogue, Fear White, The Second Season" />
+  <link rel="icon" href="wp-content/uploads/2022/01/cropped-5-member-face-32x32.jpg" sizes="32x32" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070709;
+      --bg-elevated: #111116;
+      --bg-card: #16161d;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #e11d48;
+      --accent-glow: rgba(225, 29, 72, 0.35);
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .brand img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff !important;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 6.5rem 1.5rem 5.5rem;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.22), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.12), transparent 50%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(225, 29, 72, 0.4);
+      background: var(--accent-soft);
+      color: #fda4af;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Oswald', 'Prompt', sans-serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.75rem);
+      line-height: 1.06;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 28px var(--accent-glow);
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.04); }
+
+    /* Sections */
+    section { padding: 5rem 1.5rem; }
+    .container { max-width: var(--max); margin: 0 auto; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .section-title {
+      font-family: 'Oswald', 'Prompt', sans-serif;
+      font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+      line-height: 1.15;
+    }
+    .section-sub { color: var(--muted); max-width: 520px; font-size: 0.96rem; }
+
+    /* Roster Grid */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .artist-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .artist-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(225, 29, 72, 0.55);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .artist-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0d0d12;
+    }
+    .artist-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      transition: transform 0.4s ease;
+    }
+    .artist-card:hover .artist-media img { transform: scale(1.05); }
+    .artist-genre {
+      position: absolute;
+      top: 0.85rem;
+      left: 0.85rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(7, 7, 9, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #f4f4f6;
+      letter-spacing: 0.04em;
+    }
+    .artist-body {
+      padding: 1.35rem 1.4rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .artist-name {
+      font-family: 'Oswald', 'Prompt', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.35rem;
+    }
+    .artist-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .artist-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .artist-links a.more {
+      color: #fda4af;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .artist-links a.more:hover { color: #fff; }
+    .artist-links a.ext { color: var(--muted); font-weight: 500; }
+    .artist-links a.ext:hover { color: var(--text); }
+
+    /* About */
+    .about-section {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .about-quote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1.25rem;
+      font-size: 1.12rem;
+      color: #e5e7eb;
+      margin-bottom: 1.35rem;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .pillar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+    }
+    .pillar h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+      color: #fff;
+    }
+    .pillar p { font-size: 0.86rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-card {
+      background: linear-gradient(135deg, #16161d 0%, #1d1016 100%);
+      border: 1px solid rgba(225, 29, 72, 0.3);
+      border-radius: 22px;
+      padding: 2.75rem;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+      font-size: 0.96rem;
+    }
+    .contact-list strong { color: #fff; font-weight: 600; }
+    .contact-list span { color: var(--muted); }
+    .socials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 860px) {
+      .about-grid, .contact-card { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; font-size: 0.88rem; }
+      .nav-links .hide-sm { display: none; }
+    }
+    @media (max-width: 540px) {
+      .pillars, .socials { grid-template-columns: 1fr; }
+      .contact-card { padding: 1.75rem; }
+    }
+  </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="BLACKAT RECORDS home">
-      <img src="wp-content/uploads/2019/07/LOGO-new-OK-NO-BG-250X95.png" alt="BLACKAT RECORDS">
-      <span>BLACKAT RECORDS</span>
-    </a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#artists">Artists</a>
-      <a href="#spotlight">Spotlight</a>
-      <a href="#releases">Releases</a>
-      <a href="#booking">Booking</a>
-      <a href="en/">EN</a>
-    </nav>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="brand" aria-label="Blackat Records Home">
+        <img src="wp-content/uploads/2019/07/LOGO-new-OK-NO-BG-250X95.png" alt="BLACKAT RECORDS" />
+      </a>
+      <nav class="nav-links">
+        <a href="#artists">ศิลปิน (6 วง)</a>
+        <a href="about/" class="hide-sm">เกี่ยวกับค่าย</a>
+        <a href="#contact" class="nav-cta">ติดต่องานแสดง</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="hero" id="top">
-      <img class="hero-image" src="deadkat/public/assets/deadkat-group-2026.jpg" alt="DEADKAT group photo">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow">THAI HEAVY MUSIC LABEL</p>
-        <h1>BLACKAT RECORDS</h1>
-        <p class="hero-copy">ค่ายแมวดำที่ผลักดันศิลปินร็อก เมทัล และ BANDOL จากไทยให้ดังไกลกว่าเวทีเดิม</p>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="badge">BANANAMAX CO., LTD. · INDEPENDENT LABEL</div>
+        <h1>BLACKAT <span>RECORDS</span></h1>
+        <p>ค่ายแมวดำ ทำเพลงเมทัล — บ้านของดนตรี Rock, Metal, Metalcore และ Bandol อิสระของไทย ปลุกพลังเสียงหนักกะโหลกสู่เวทีไทยและสากล</p>
         <div class="hero-actions">
-          <a class="button primary" href="#artists">Explore Artists</a>
-          <a class="button secondary" href="https://www.youtube.com/@BLACKATRECORDS">YouTube Channel</a>
+          <a href="#artists" class="btn btn-primary">ดูศิลปินในสังกัด</a>
+          <a href="#contact" class="btn btn-outline">ติดต่องานแสดง &amp; PR</a>
         </div>
       </div>
-      <aside class="hero-panel" aria-label="Label snapshot">
-        <div><strong>06</strong><span>Artists</span></div>
-        <div><strong>TH</strong><span>Born Heavy</span></div>
-        <div><strong>2026</strong><span>Export Ready</span></div>
-      </aside>
     </section>
 
-    <section class="intro-band" aria-label="Blackat Records identity">
-      <span>METAL</span>
-      <span>BANDOL</span>
-      <span>ROCK</span>
-      <span>THAI CULTURE</span>
-      <span>LIVE EXPORT</span>
-    </section>
-
-    <section class="section label-story">
-      <div>
-        <p class="section-kicker">ABOUT BLACKAT</p>
-        <h2>Modern heavy music from Bangkok.</h2>
-      </div>
-      <p>BLACKAT RECORDS สร้างพื้นที่ให้ศิลปินเสียงหนักที่มีตัวตนชัด ทั้งเพลง การแสดง ภาพลักษณ์ และเรื่องเล่าทางวัฒนธรรม เราไม่ได้ทำแค่ release เพลง แต่ทำให้แต่ละวงพร้อมขึ้นเวทีจริงและพร้อมสื่อสารกับผู้ฟังต่างประเทศ</p>
-    </section>
-
-    <section class="section roster" id="artists">
-      <div class="section-heading">
-        <p class="section-kicker">ARTIST ROSTER</p>
-        <h2>เสียงของค่าย</h2>
-      </div>
-
-      <div class="artist-grid">
-        <a class="artist-card featured" href="deadkat/">
-          <img src="deadkat/public/assets/deadkat-group-vertical-2026.jpg" alt="DEADKAT">
-          <span class="tag">Bandol / Metalcore</span>
-          <h3>DEADKAT</h3>
-          <p>Thailand's first BANDOL - metalcore, idol energy and Thai cultural identity.</p>
-        </a>
-
-        <a class="artist-card" href="artist/pettyrock/">
-          <img src="wp-content/uploads/2025/12/PettyRock1-750x938.jpg" alt="PETTYROCK">
-          <span class="tag">Rock</span>
-          <h3>PETTYROCK</h3>
-          <p>New-generation rock attitude with a direct stage-ready presence.</p>
-        </a>
-
-        <a class="artist-card" href="artist/unarogue/">
-          <img src="wp-content/uploads/2024/09/Profile-750x938.jpg" alt="UNAROGUE">
-          <span class="tag">Alternative</span>
-          <h3>UNAROGUE</h3>
-          <p>Sharp visual identity and modern alternative sound for dark pop listeners.</p>
-        </a>
-
-        <a class="artist-card" href="artist/fearwhite/">
-          <img src="wp-content/uploads/2022/05/MEE_2330-750x500.jpg" alt="FEAR WHITE">
-          <span class="tag">Metal</span>
-          <h3>FEAR WHITE</h3>
-          <p>Heavy performance language built for loud rooms and loyal fans.</p>
-        </a>
-
-        <a class="artist-card" href="artist/thesecondseason/">
-          <img src="wp-content/uploads/2019/07/The-Second-Season-2020-750x750.jpg" alt="THE SECOND SEASON">
-          <span class="tag">Rock</span>
-          <h3>THE SECOND SEASON</h3>
-          <p>Melodic rock with a polished band profile and strong visual memory.</p>
-        </a>
-
-        <a class="artist-card" href="artist/kluaythai/">
-          <img src="wp-content/uploads/2019/07/Profile-Streaming-750x750.jpg" alt="KLUAYTHAI">
-          <span class="tag">Thai Heavy Rock</span>
-          <h3>KLUAYTHAI</h3>
-          <p>A heavyweight name in Thai rock with songwriting and production roots.</p>
-        </a>
-      </div>
-    </section>
-
-    <section class="spotlight" id="spotlight">
-      <div class="spotlight-media">
-        <img src="deadkat/public/assets/tour/deadkat-live-collage.webp" alt="DEADKAT live collage">
-      </div>
-      <div class="spotlight-copy">
-        <p class="section-kicker">SPOTLIGHT ARTIST</p>
-        <h2>DEADKAT: Thai-born, world-bound.</h2>
-        <p>หน้า artist site ใหม่ของ DEADKAT รวม biography, members, music, live archive, audience data และแผนสู่ตลาดต่างประเทศไว้ในที่เดียว เหมาะสำหรับแฟนเพลง สื่อ และผู้จัดงานที่อยากรู้จักวงแบบเร็วและครบ</p>
-        <div class="metric-row">
-          <div><strong>07</strong><span>Members</span></div>
-          <div><strong>06</strong><span>Singles</span></div>
-          <div><strong>3</strong><span>Languages</span></div>
+    <section id="artists">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">OFFICIAL ROSTER</div>
+            <h2 class="section-title">ศิลปินในสังกัด BLACKAT RECORDS</h2>
+          </div>
+          <p class="section-sub">6 ขุมกำลังหลักสาย Rock / Metal / Bandol ที่พร้อมระเบิดความมันส์ทั้งบนแพลตฟอร์มสตรีมมิงและเวทีแสดงสด</p>
         </div>
-        <a class="button primary" href="deadkat/">Open DEADKAT Site</a>
+
+        <div class="roster-grid">
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2019/07/Profile-Streaming-750x750.jpg" alt="กล้วยไทย (Kluaythai)" loading="lazy" />
+              <span class="artist-genre">Rock / Nu Metal</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">KLUAYTHAI (กล้วยไทย)</h3>
+              <p class="artist-desc">วง Rock / Nu Metal ระดับตำนานของไทย โดดเด่นด้วย Concept Album ที่สะท้อนสังคมอย่างเฉียบคม เจ้าของรางวัลสีสันอะวอร์ดส์ และอัลบั้มดังอย่าง เพลงรักระดับโลก, สิบสองสัตว์ และ หนึ่ง</p>
+              <div class="artist-links">
+                <a class="more" href="artist/kluaythai/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://www.facebook.com/kluaythai/" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2022/01/Groupshot-with-LOGO-1024x666.jpg" alt="DEADKAT" loading="lazy" />
+              <span class="artist-genre">BANDOL · Metalcore / J-Rock</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">DEADKAT</h3>
+              <p class="artist-desc">วง BANDOL (Idol + Band) วงแรกของประเทศไทย ผสานความสดใสของไอดอลเข้ากับซาวด์ Metalcore และกลิ่นอายไทย โปรดิวซ์โดย เอส กล้วยไทย เจ้าของเพลง Cat Worship, โพลารอยด์ใบเก่า และ VIOLENCE</p>
+              <div class="artist-links">
+                <a class="more" href="artist/deadkat/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://bfan.link/cat-worship" target="_blank" rel="noopener">Streaming</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2025/12/PettyRock1-750x938.jpg" alt="PettyRock" loading="lazy" />
+              <span class="artist-genre">Nu Metal / Pop Punk</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">PETTYROCK</h3>
+              <p class="artist-desc">มือกีตาร์และนักร้องเยาวชนระดับสากล ศิลปินไทยคนแรกภายใต้ Riverman Management (UK) เปิดเวทีให้ Placebo ที่ลอนดอน และคว้ารางวัล Best New Artist จาก MiCannes 2024</p>
+              <div class="artist-links">
+                <a class="more" href="artist/pettyrock/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://www.youtube.com/channel/UCNhzCQksF10MyGaX_oyPiZQ" target="_blank" rel="noopener">YouTube</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2024/09/Profile-750x938.jpg" alt="Unarogue" loading="lazy" />
+              <span class="artist-genre">Modern Metalcore</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">UNAROGUE</h3>
+              <p class="artist-desc">วง Modern Metalcore รุ่นใหม่ที่ผสมผสานท่อนเบรคดาวน์หนักหน่วงเข้ากับซาวด์ซินธิไซเซอร์และบรรยากาศเข้มข้น ถ่ายทอดอารมณ์ดุดันอย่างมีเอกลักษณ์</p>
+              <div class="artist-links">
+                <a class="more" href="artist/unarogue/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://www.facebook.com/UNAROGUEBAND" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2022/05/MEE_2330-750x500.jpg" alt="Fear White" loading="lazy" />
+              <span class="artist-genre">Heavy / Metal</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">FEAR WHITE</h3>
+              <p class="artist-desc">ศิลปินสายหนักจากค่ายแมวดำ เจ้าของซิงเกิล The Everlasting และ The Vengeance ที่อัดแน่นด้วยพลังริฟฟ์กีตาร์และจังหวะดุดัน</p>
+              <div class="artist-links">
+                <a class="more" href="artist/fearwhite/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://www.facebook.com/FearWhiteBand" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="artist-card">
+            <div class="artist-media">
+              <img src="wp-content/uploads/2019/07/The-Second-Season-2020-750x750.jpg" alt="The Second Season" loading="lazy" />
+              <span class="artist-genre">Melodic Hardcore / Rock</span>
+            </div>
+            <div class="artist-body">
+              <h3 class="artist-name">THE SECOND SEASON</h3>
+              <p class="artist-desc">วง Melodic Hardcore / Rock ที่กลับมารวมตัวกันด้วยไลน์อัปดั้งเดิมและพลังความฝันเต็มเปี่ยม เจ้าของผลงาน We Still Never Rest และ Always Better</p>
+              <div class="artist-links">
+                <a class="more" href="artist/thesecondseason/">ดูโปรไฟล์วง &rarr;</a>
+                <a class="ext" href="https://www.facebook.com/TheSecondSeasonOfficial" target="_blank" rel="noopener">Facebook</a>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="section releases" id="releases">
-      <div class="section-heading">
-        <p class="section-kicker">LATEST RELEASES</p>
-        <h2>ฟังเสียงล่าสุด</h2>
-      </div>
-      <div class="release-strip">
-        <a class="release" href="https://bfan.link/beartheburden">
-          <img src="deadkat/public/assets/covers/bear-the-burden.jpg" alt="Bear the Burden cover">
-          <span>DEADKAT</span>
-          <strong>Bear The Burden</strong>
-        </a>
-        <a class="release" href="https://youtu.be/ED2433rY5_k">
-          <img src="deadkat/public/assets/covers/cat-worship.jpg" alt="Cat Worship cover">
-          <span>DEADKAT</span>
-          <strong>Cat Worship</strong>
-        </a>
-        <a class="release" href="https://youtu.be/HNZLEnKvCDY">
-          <img src="deadkat/public/assets/covers/violence.jpg" alt="Violence cover">
-          <span>DEADKAT</span>
-          <strong>Violence</strong>
-        </a>
+    <section id="about" class="about-section">
+      <div class="container about-grid">
+        <div>
+          <div class="eyebrow">ABOUT BLACKAT</div>
+          <h2 class="section-title" style="margin-bottom: 1.25rem;">ทำไมต้อง “ค่ายแมวดำ”?</h2>
+          <blockquote class="about-quote">
+            “สังคมมนุษย์มักเปรียบเทียบ ‘แมวดำ’ กับสิ่งที่ลี้ลับ น่ากลัว อัปมงคล ไม่ต่างจากกลุ่มคนเสื้อดำ ฟังเพลงหนักกะโหลก ที่มักถูกมองว่าก้าวร้าว แต่สำหรับเรา ดนตรีหนักคือพลังสร้างสรรค์และความจริงใจ”
+          </blockquote>
+          <p style="color: var(--muted); margin-bottom: 1.5rem;">
+            Blackat Records ก่อตั้งโดย เอส (วสกร เดชสุธรรม) นักร้องนำวงกล้วยไทย ภายใต้ บริษัท บานาน่าแม็กซ์ จำกัด เพื่อเป็นพื้นที่ให้ศิลปินสาย Rock, Metal และ Heavy Alternative ของไทยได้สร้างสรรค์ผลงานคุณภาพระดับสากล
+          </p>
+          <a href="about/" class="btn btn-outline">อ่านเพิ่มเติมเกี่ยวกับค่าย</a>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <h3>Music Production</h3>
+            <p>ดูแลการผลิตเพลงตั้งแต่แต่งเนื้อร้อง เรียบเรียงดนตรี ไปจนถึง Master ระดับสากล</p>
+          </div>
+          <div class="pillar">
+            <h3>Artist Management</h3>
+            <p>วางกลยุทธ์ศิลปิน แผนปล่อยเพลง 14 วัน งานแสดงสด และการต่อยอดสู่ตลาดต่างประเทศ</p>
+          </div>
+          <div class="pillar">
+            <h3>Digital Distribution</h3>
+            <p>จัดจำหน่ายเพลงสู่ทุกแพลตฟอร์มสตรีมมิงทั่วโลกผ่านเครือข่าย Believe / BananaMax Digital</p>
+          </div>
+          <div class="pillar">
+            <h3>Visual &amp; MV</h3>
+            <p>สร้างสรรค์มิวสิกวิดีโอและคอนเทนต์ภาพเคลื่อนไหวร่วมกับทีม BananaMaxTV</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="booking" id="booking">
-      <div>
-        <p class="section-kicker">BOOKING & PRESS</p>
-        <h2>Bring BLACKAT to the stage.</h2>
-        <p>สำหรับงานแสดง คอนเสิร์ต เทศกาล สื่อ หรือ collaboration สามารถติดต่อทีม BLACKAT RECORDS ได้โดยตรง</p>
-      </div>
-      <div class="booking-actions">
-        <a class="button primary" href="mailto:theblackatrecords@gmail.com">Email Booking</a>
-        <a class="button secondary" href="https://www.facebook.com/BlackatRecords">Facebook</a>
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow">BOOKING &amp; CONTACT</div>
+            <h2 class="section-title">ติดต่องานแสดง &amp; ร่วมงานกับค่าย</h2>
+            <ul class="contact-list">
+              <li><strong>ติดต่องานแสดงและอื่น ๆ:</strong> <span>คุณเอส — <a href="tel:0990919524" style="color:#fda4af;">099-091-9524</a></span></li>
+              <li><strong>อีเมล:</strong> <span><a href="mailto:TheBlackatRecords@gmail.com" style="color:#fda4af;">TheBlackatRecords@gmail.com</a></span></li>
+              <li><strong>ที่อยู่:</strong> <span>199/332 บ้านกลางเมืองนวมินทร์ 42 ซ.นวมินทร์ 42 ถ.นวมินทร์ แขวงคลองกุ่ม เขตบึงกุ่ม กรุงเทพฯ 10240</span></li>
+            </ul>
+          </div>
+
+          <div class="socials">
+            <a class="social-btn" href="https://www.facebook.com/BlackatRecords" target="_blank" rel="noopener">Facebook</a>
+            <a class="social-btn" href="https://www.youtube.com/channel/UCNhzCQksF10MyGaX_oyPiZQ" target="_blank" rel="noopener">YouTube</a>
+            <a class="social-btn" href="https://www.instagram.com/theblackatrecords" target="_blank" rel="noopener">Instagram</a>
+            <a class="social-btn" href="https://www.twitter.com/blackatrecords" target="_blank" rel="noopener">X (Twitter)</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>BLACKAT RECORDS</p>
-    <div>
-      <a href="https://www.youtube.com/@BLACKATRECORDS">YouTube</a>
-      <a href="https://www.facebook.com/BlackatRecords">Facebook</a>
-      <a href="deadkat/">DEADKAT</a>
-    </div>
+  <footer>
+    <p>&copy; 2027 BLACKAT RECORDS · BananaMax Co., Ltd. All rights reserved.</p>
   </footer>
+
 </body>
 </html>
